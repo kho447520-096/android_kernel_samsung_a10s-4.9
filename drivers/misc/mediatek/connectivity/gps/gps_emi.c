@@ -29,7 +29,7 @@
 #include <linux/printk.h>
 #include <linux/version.h>
 #include <asm/memblock.h>
-#if EMI_MPU_PROTECTION_IS_READY
+#if defined(EMI_MPU_PROTECTION_IS_READY) && EMI_MPU_PROTECTION_IS_READY
 #include <mt_emi_api.h>
 #endif
 #include "gps.h"
@@ -114,7 +114,7 @@ void mtk_wcn_consys_gps_memory_reserve(void)
 
 INT32 gps_emi_mpu_set_region_protection(INT32 region)
 {
-	#if EMI_MPU_PROTECTION_IS_READY
+	#if defined(EMI_MPU_PROTECTION_IS_READY) && EMI_MPU_PROTECTION_IS_READY
 	struct emi_region_info_t region_info;
 	/*set MPU for EMI share Memory */
 	GPS_DBG("setting MPU for EMI share memory\n");
@@ -159,7 +159,7 @@ INT32 mtk_wcn_consys_gps_emi_init(void)
 	mtk_wcn_consys_gps_memory_reserve();
 	if (gGpsEmiPhyBase) {
 		/*set MPU for EMI share Memory*/
-		#if EMI_MPU_PROTECTION_IS_READY
+		#if defined(EMI_MPU_PROTECTION_IS_READY) && EMI_MPU_PROTECTION_IS_READY
 		GPS_DBG("setting MPU for EMI share memory\n");
 		gps_emi_mpu_set_region_protection(GPS_EMI_MPU_REGION);
 		#endif
@@ -252,8 +252,8 @@ long gps_emi_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long a
 
 	case IOCTL_ADC_CAPTURE_ADDR_GET:
 		tmp = (unsigned int *)&gGpsEmiPhyBase;
-		GPS_DBG("gps_emi:gGpsEmiPhyBase (%x)\n", &gGpsEmiPhyBase);
-		GPS_DBG("gps_emi:tmp  (%x)\n", tmp);
+		GPS_DBG("gps_emi:gGpsEmiPhyBase (%pa)\n", &gGpsEmiPhyBase);
+		GPS_DBG("gps_emi:tmp  (%p)\n", tmp);
 		if (copy_to_user((unsigned int __user *)arg, tmp, sizeof(unsigned int)))
 			retval = -1;
 		GPS_DBG("IOCTL_ADC_CAPTURE_ADDR_GET,(%d)\n", retval);
@@ -428,7 +428,7 @@ static const struct of_device_id apgps_of_ids[] = {
 	{}
 };
 #endif
-static struct platform_driver gps_emi_driver = {
+static struct platform_driver gps_emi_driver __maybe_unused = {
 	.probe = gps_emi_probe,
 	.remove = gps_emi_remove,
 #if defined(CONFIG_PM)
@@ -447,9 +447,10 @@ static struct platform_driver gps_emi_driver = {
 /*****************************************************************************/
 static int __init gps_emi_mod_init(void)
 {
-	GPS_ERR("gps emi mod register begin");
 	int ret = 0;
 	int err = 0;
+
+	GPS_ERR("gps emi mod register begin");
 
 	sema_init(&fw_dl_mtx, 1);
 
