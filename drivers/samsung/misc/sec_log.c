@@ -23,7 +23,7 @@
 #include <linux/sec_ext.h>
 
 static u32 __initdata seclogger_base = SEC_LOGGER_BASE;
-static u32 __initdata seclogger_size = SZ_4M;
+static u32 seclogger_size = SZ_4M;
 static u32 __initdata seclog_base = SEC_LOG_BASE;
 static u32 __initdata seclog_size = SZ_2M;
 static u32 __initdata seclastklog_base = SEC_LASTKMSG_BASE;
