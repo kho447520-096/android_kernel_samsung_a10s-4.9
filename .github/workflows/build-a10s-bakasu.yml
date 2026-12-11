@@ -54,7 +54,8 @@ jobs:
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
             CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash olddefconfig
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
-            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash -j"$(nproc)" Image
+            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash \
+            CONFIG_DEBUG_SECTION_MISMATCH=y -j"$(nproc)" Image
 
       - name: Upload kernel image
         uses: actions/upload-artifact@v4
