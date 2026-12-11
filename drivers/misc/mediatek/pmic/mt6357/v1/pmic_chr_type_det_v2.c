@@ -449,7 +449,7 @@ void do_charger_detect(void)
 }
 
 //+Bug 510049, liuyong3, wt, ADD, 20191121, Add charger secdet for Non-standard charger
-static void do_charger_secdet_work()
+static void do_charger_secdet_work(struct work_struct *work)
 {
 	if (pmic_get_register_value(PMIC_RGS_CHRDET)){
 		mtk_pmic_enable_chr_type_det(true);
