@@ -1138,9 +1138,9 @@ void update_mtk_ion_heap_size(unsigned long len, enum ion_heap_type type, bool a
 {
 	atomic_long_t *allocated;
 
-	if (type == ION_HEAP_TYPE_MULTIMEDIA)
+	if (type == (enum ion_heap_type)ION_HEAP_TYPE_MULTIMEDIA)
 		allocated = &mm_heap_allocated;
-	else if(type == ION_HEAP_TYPE_MULTIMEDIA_SEC)
+	else if (type == (enum ion_heap_type)ION_HEAP_TYPE_MULTIMEDIA_SEC)
 		allocated = &mm_sec_heap_allocated;
 	else
 		return;
