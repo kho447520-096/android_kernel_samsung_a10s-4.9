@@ -14,6 +14,8 @@
 # drivers/video/mtk/Makefile
 #
 
+ccflags-y += -I$(src)
+
 obj-$(CONFIG_MTK_FB) += mtkfb_console.o		\
 			disp_assert_layer.o	\
 			mtkfb.o			\
