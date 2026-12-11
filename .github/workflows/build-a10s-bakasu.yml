@@ -54,6 +54,10 @@ jobs:
           scripts/config --enable CC_STACKPROTECTOR
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
             CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash olddefconfig
+          kernel_release=$(make -s ARCH="$ARCH" kernelrelease)
+          expected_release="4.9.337-NguyennKhanhHau-ReSukiSu-4.2.0-rc3"
+          printf 'Kernel release: %s\n' "$kernel_release"
+          test "$kernel_release" = "$expected_release"
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
             CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash -j"$(nproc)" Image
 
