@@ -91,8 +91,10 @@ struct mtk_lp_sysfs_group {
 
 #define IS_MTK_LP_SYS_HANDLE_VALID(x)\
 	({ struct mtk_lp_sysfs_handle *Po = x;\
-	if ((Po == NULL) || (Po->_current == NULL))\
-	Po = NULL; (Po != NULL); })
+	if ((Po == NULL) || (Po->_current == NULL)) {\
+		Po = NULL;\
+	}\
+	(Po != NULL); })
 
 int mtk_lp_sysfs_entry_func_create(const char *name, int mode
 			, struct mtk_lp_sysfs_handle *parent
