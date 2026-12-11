@@ -717,9 +717,9 @@ static int mtk_switch_charging_run(struct charger_manager *info)
 //-Bug 520926,zhaosidong.wt,ADD,20191211,prio to check afc
 
 	do {
-		switch (swchgalg->state) {
 			chr_err("%s_2 [%d] %d\n", __func__, swchgalg->state,
 				info->pd_type);
+		switch (swchgalg->state) {
 		case CHR_CC:
 			ret = mtk_switch_chr_cc(info);
 			break;
