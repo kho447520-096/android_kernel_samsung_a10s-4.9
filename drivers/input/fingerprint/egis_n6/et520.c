@@ -920,10 +920,10 @@ static int egistec_check_chipid(void)
 	printk("egis chipid = 0x%x - 0x%x - 0x%x !!\n",read_addr[0],read_addr[1],read_addr[2]);
     chip_id = read_addr[2];
     if(chip_id == 0xaa){
-        printk("%s egis check chipid pass");
+        printk("%s egis check chipid pass\n", __func__);
         return 0;
     }
-    printk("%s egis check chipid fail");
+    printk("%s egis check chipid fail\n", __func__);
     return -1;
 
 }
