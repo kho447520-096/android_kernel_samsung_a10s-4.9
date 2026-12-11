@@ -445,7 +445,7 @@ static struct platform_driver gps_emi_driver __maybe_unused = {
 };
 
 /*****************************************************************************/
-static int __init gps_emi_mod_init(void)
+static int gps_emi_mod_init(void)
 {
 	int ret = 0;
 	int err = 0;
