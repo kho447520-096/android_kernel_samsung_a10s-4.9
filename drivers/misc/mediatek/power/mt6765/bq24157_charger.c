@@ -837,7 +837,7 @@ static int bq2415x_set_chargecurrent(struct charger_device *chg_dev, u32 curr)
 	int val;
 
 	curr /= 1000; /*to mA */
-	pr_debug("bq2415x_set_chargecurrent :%ld\n", curr);
+	pr_debug("bq2415x_set_chargecurrent :%u\n", curr);
 	val = curr * bq->cfg.sensor_mohm / 100;
 	if(val < BQ2415X_ICHG_BASE) {
 		val = BQ2415X_ICHG_BASE;
@@ -928,7 +928,7 @@ static int bq2415x_set_input_current_limit(struct charger_device *chg_dev, u32 c
 	struct bq2415x *bq = dev_get_drvdata(&chg_dev->dev);
 	u8 val;
 
-	pr_debug("bq2415x_set_input_current_limit curr:%ld\n", curr);
+	pr_debug("bq2415x_set_input_current_limit curr:%u\n", curr);
 
 	curr /= 1000 ;
 
@@ -1210,7 +1210,7 @@ static int eta6937_set_term_current(struct bq2415x *bq, int curr_ma)
 	u32 array_size;
 	u32 register_value;
 
-	pr_debug("eta6937_set_term_current :%ld\n", curr_ma);
+	pr_debug("eta6937_set_term_current :%d\n", curr_ma);
 
 	array_size = ARRAY_SIZE(ETA6937_ITERM);
 	set_term_current = bmt_find_closest_level(ETA6937_ITERM, array_size, curr_ma);
@@ -1307,7 +1307,7 @@ static int eta6937_set_chargecurrent(struct charger_device *chg_dev, u32 ichg)
 	u32 array_size;
 	u32 register_value;
 
-	pr_debug("eta6937_set_chargecurrent: %ld\n", ichg);
+	pr_debug("eta6937_set_chargecurrent: %u\n", ichg);
 
 	ichg /= 10;
 
@@ -1412,7 +1412,7 @@ static int eta6937_set_input_current_limit(struct charger_device *chg_dev, u32 c
 	struct bq2415x *bq = dev_get_drvdata(&chg_dev->dev);
 	u8 val;
 
-	pr_debug("eta6937_set_input_current_limit curr:%ld\n", curr);
+	pr_debug("eta6937_set_input_current_limit curr:%u\n", curr);
 
 	curr /= 1000 ;
        
@@ -1849,7 +1849,7 @@ static int hl7057_set_chargecurrent(struct charger_device *chg_dev, u32 ichg)
 	u32 array_size;
 	u32 register_value;
 
-	pr_debug("hl7057_set_ichg : %ld\n", ichg);
+	pr_debug("hl7057_set_ichg : %u\n", ichg);
 
 	ichg /= 10;
 
@@ -1877,7 +1877,7 @@ static int hl7057_get_chargecurrent(struct charger_device *chg_dev, u32 *curr)
 		val &= HL7057_ICHG_MASK;
 		val >>= HL7057_ICHG_SHIFT;
 		val = HL7057_ICHG[val] * 10;
-		pr_debug("hl7057_get_chargecurrent:%ld", val);
+		pr_debug("hl7057_get_chargecurrent:%d", val);
 	}
 
 	return ret;
@@ -1903,7 +1903,7 @@ static int hl7057_get_input_current_limit(struct charger_device *chg_dev,u32 *cu
 		else
 			ilim = 0;
 		*curr = ilim * 1000; /*to uA*/
-		pr_debug("hl7057_get_input_current_limit:%ld\n", *curr);
+		pr_debug("hl7057_get_input_current_limit:%u\n", *curr);
 	}
 
 	return ret;
