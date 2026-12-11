@@ -987,7 +987,7 @@ static void *remap_lowmem(phys_addr_t start, phys_addr_t size)
 
 #define TASK_INFO_SIZE PAGE_SIZE
 #define PSTORE_SIZE 0x8000
-static void __init mrdump_mini_elf_header_init(void)
+static void mrdump_mini_elf_header_init(void)
 {
 	if (mrdump_mini_addr != 0
 		&& mrdump_mini_size != 0) {
