@@ -1026,7 +1026,7 @@ static int fts_set_ini_name(char *cfgname)
 {
 	int ret;
 
-        sprintf(cfgname, "%s", "Wingtech_N6_TM_V01.ini");
+	ret = sprintf(cfgname, "%s", "Wingtech_N6_TM_V01.ini");
         return ret;
 }
 
