@@ -13,6 +13,8 @@
 
 obj-y += layering_rule_base.o
 
+ccflags-y += -I$(src)
+
 ccflags-y += \
                                 -I$(srctree)/drivers/misc/mediatek/video/include     \
                                 -I$(srctree)/drivers/misc/mediatek/video/common/IPv1     \
