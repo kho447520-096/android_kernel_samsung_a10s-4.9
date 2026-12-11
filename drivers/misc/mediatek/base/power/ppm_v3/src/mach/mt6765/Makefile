@@ -1,3 +1,5 @@
+ccflags-y += -I$(PPM_ROOT_DIR)/src/mach/$(CONFIG_MTK_PLATFORM)
+
 #
 # Copyright (C) 2015 MediaTek Inc.
 #
