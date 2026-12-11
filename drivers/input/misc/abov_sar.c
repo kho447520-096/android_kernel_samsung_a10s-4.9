@@ -102,8 +102,8 @@ static void ForcetoTouched(struct abovXX * this)
 	struct input_dev *input_bottom = NULL;
 	struct _buttonInfo *pCurrentButton  = NULL;
 
-    if(this && pDevice)
-        pDevice = this->pDevice;
+	if (this)
+		pDevice = this->pDevice;
 	if (this && pDevice) {
 		LOG_INFO("ForcetoTouched()\n");
 
