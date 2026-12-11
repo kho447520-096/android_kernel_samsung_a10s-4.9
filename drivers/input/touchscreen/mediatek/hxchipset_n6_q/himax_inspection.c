@@ -1217,10 +1217,10 @@ FAIL_END:
 END_FUNC:
 	hx_test_data_get(RAW, start_log, rslt_log, checktype);
         kfree(start_log);
-        start_log == NULL;
+        start_log = NULL;
 err_malloc_start_log:
 	kfree(rslt_log);
-        rslt_log == NULL;
+        rslt_log = NULL;
 err_malloc_rslt_log:
 	return ret_val;
 }
