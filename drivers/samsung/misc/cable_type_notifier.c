@@ -3,6 +3,16 @@
 #include <linux/notifier.h>
 #include <linux/cable_type_notifier.h>
 
+static const char *cable_type_names[] = {
+	"NONE",
+	"USB SDP",
+	"USB CDP",
+	"OTG",
+	"TA",
+	"NON-STANDARD Charger",
+	"UNKNOWN",
+};
+
 #define SET_CABLE_TYPE_NOTIFIER_BLOCK(nb, fn, dev) do {	\
 		(nb)->notifier_call = (fn);		\
 		(nb)->priority = (dev);			\
