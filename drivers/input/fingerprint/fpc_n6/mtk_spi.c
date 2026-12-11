@@ -339,7 +339,7 @@ static struct attribute *fpc_attributes[] = {
 	NULL
 };
 
-static const struct attribute_group const fpc_attribute_group = {
+static const struct attribute_group fpc_attribute_group = {
 	.attrs = fpc_attributes,
 };
 
