@@ -4823,7 +4823,7 @@ static void DPE_ScheduleDveWork(struct work_struct *data)
 	if (bResulst == MFALSE)
 		ConfigDVEFrameByReqIdx(g_DVE_RequestRing.HWProcessIdx);
 
-		LOG_INF("DVE:bFound:%d, DveWriteIdx:%d, WriteIdx:%d\n",
+	LOG_INF("DVE:bFound:%d, DveWriteIdx:%d, WriteIdx:%d\n",
 		bFound, DveWriteIdx,
 		g_DVE_RequestRing.WriteIdx);
 		LOG_INF("DVE:gDveCnt:%d,RequestState:%d,HWIdx:%d\n",
