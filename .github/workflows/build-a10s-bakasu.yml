@@ -13,6 +13,7 @@ on:
       - "fs/stat.c"
       - "kernel/reboot.c"
       - ".github/workflows/build-a10s-bakasu.yml"
+      - ".github/anykernel/**"
 
 jobs:
   build:
@@ -54,14 +55,27 @@ jobs:
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
             CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash olddefconfig
           make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
-            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash \
-            CONFIG_DEBUG_SECTION_MISMATCH=y -j"$(nproc)" Image
+            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash -j"$(nproc)" Image
 
-      - name: Upload kernel image
+      - name: Package recovery flashable ZIP
+        run: |
+          set -euo pipefail
+          anykernel_dir="$RUNNER_TEMP/AnyKernel3"
+          git clone --quiet https://github.com/osm0sis/AnyKernel3.git "$anykernel_dir"
+          git -C "$anykernel_dir" checkout --quiet --detach 41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
+
+          cp .github/anykernel/anykernel.sh "$anykernel_dir/anykernel.sh"
+          cp arch/arm64/boot/Image "$anykernel_dir/Image"
+          cp arch/arm64/boot/dts/mediatek/mt6765.dtb "$anykernel_dir/dtb"
+          (cd "$anykernel_dir" && zip -rq9 "$GITHUB_WORKSPACE/a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip" . -x '.git/*' 'README.md' '*placeholder')
+          unzip -tq "$GITHUB_WORKSPACE/a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip"
+
+      - name: Upload kernel image and installer
         uses: actions/upload-artifact@v4
         with:
-          name: a10s-bakasu-image
+          name: a10s-resukisu-4.2.0-rc3
           if-no-files-found: error
           path: |
             arch/arm64/boot/Image
             arch/arm64/boot/dts/**/*.dtb
+            a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip
