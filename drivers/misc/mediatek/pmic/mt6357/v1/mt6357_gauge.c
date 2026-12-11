@@ -416,31 +416,31 @@ static int fgauge_read_current(
 		"[fgauge_read_current] current(discharging) = %d mA\r\n",
 			 dvalue);
 
-		/* Auto adjust value */
-		if (gauge_dev->fg_cust_data->r_fg_value != 100) {
-			bm_trace(
-			"[fgauge_read_current] Auto adjust value due to the Rfg is %d\n Ori current=%d, ",
-			gauge_dev->fg_cust_data->r_fg_value, dvalue);
-
-			dvalue =
-				(dvalue * 100) /
-				gauge_dev->fg_cust_data->r_fg_value;
-
-			bm_trace(
-				"[fgauge_read_current] new current=%d\n",
-				dvalue);
-		}
-
-		bm_trace("[fgauge_read_current] ori current=%d\n", dvalue);
+	/* Auto adjust value */
+	if (gauge_dev->fg_cust_data->r_fg_value != 100) {
+		bm_trace(
+		"[fgauge_read_current] Auto adjust value due to the Rfg is %d\n Ori current=%d, ",
+		gauge_dev->fg_cust_data->r_fg_value, dvalue);
 
 		dvalue =
-			((dvalue * gauge_dev->fg_cust_data->car_tune_value)
-			/ 1000);
+			(dvalue * 100) /
+			gauge_dev->fg_cust_data->r_fg_value;
 
-		bm_debug("[fgauge_read_current] final current=%d (ratio=%d)\n",
-			 dvalue, gauge_dev->fg_cust_data->car_tune_value);
+		bm_trace(
+			"[fgauge_read_current] new current=%d\n",
+			dvalue);
+	}
 
-		*data = dvalue;
+	bm_trace("[fgauge_read_current] ori current=%d\n", dvalue);
+
+	dvalue =
+		((dvalue * gauge_dev->fg_cust_data->car_tune_value)
+		/ 1000);
+
+	bm_debug("[fgauge_read_current] final current=%d (ratio=%d)\n",
+		 dvalue, gauge_dev->fg_cust_data->car_tune_value);
+
+	*data = dvalue;
 
 	return 0;
 }
