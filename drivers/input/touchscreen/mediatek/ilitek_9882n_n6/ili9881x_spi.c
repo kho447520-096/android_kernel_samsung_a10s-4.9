@@ -247,7 +247,8 @@ static int ili_spi_pll_clk_wakeup(void)
 	int index = 0;
 	u8 wdata[32] = {0};
 	u8 wakeup[9] = {0xA3, 0xA3, 0xA3, 0xA3, 0xA3, 0xA3, 0xA3, 0xA3, 0xA3};
-	u32 wlen = sizeof(wakeup);
+	u32 payload_len = sizeof(wakeup);
+	u32 wlen = payload_len;
 
 	wdata[0] = SPI_WRITE;
 	wdata[1] = wlen >> 8;
@@ -255,7 +256,7 @@ static int ili_spi_pll_clk_wakeup(void)
 	index = 3;
 	wlen += index;
 
-	ipio_memcpy(&wdata[index], wakeup, wlen, wlen);
+	ipio_memcpy(&wdata[index], wakeup, payload_len, sizeof(wdata) - index);
 
 	ILI_INFO("Write dummy to wake up spi pll clk\n");
 	if (ilits->spi_write_then_read(ilits->spi, wdata, wlen, NULL, 0) < 0) {
@@ -281,9 +282,14 @@ static int ili_spi_wrapper(u8 *txbuf, u32 wlen, u8 *rxbuf, u32 rlen, bool spi_ir
 		}
 
 		/* 3 bytes data consist of length and header */
-		if ((wlen + 3) > sizeof(wdata)) {
+		if (wlen > sizeof(wdata) - 3) {
 			ILI_ERR("WARNING! wlen(%d) > wdata(%d), using wdata length to transfer\n", wlen, (int)sizeof(wdata));
-			wlen = sizeof(wdata);
+			wlen = sizeof(wdata) - 3;
+		}
+		if (atomic_read(&ilits->mp_stat) &&
+		    txbuf[0] == P5_X_SET_CDC_INIT &&
+		    wlen >= sizeof(wdata) - 3) {
+			wlen = sizeof(wdata) - 4;
 		}
 	}
 
@@ -332,7 +338,8 @@ static int ili_spi_wrapper(u8 *txbuf, u32 wlen, u8 *rxbuf, u32 rlen, bool spi_ir
 
 		wlen += index;
 
-		ipio_memcpy(&wdata[index], txbuf, wlen, wlen);
+		ipio_memcpy(&wdata[index], txbuf, wlen - index,
+			    sizeof(wdata) - index);
 
 		/*
 		* NOTE: If TP driver is doing MP test and commanding 0xF1 to FW, we add a checksum
