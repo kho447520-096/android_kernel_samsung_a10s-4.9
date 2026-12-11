@@ -71,15 +71,15 @@ jobs:
           cp .github/anykernel/anykernel.sh "$anykernel_dir/anykernel.sh"
           cp arch/arm64/boot/Image "$anykernel_dir/Image"
           cp arch/arm64/boot/dts/mediatek/mt6765.dtb "$anykernel_dir/dtb"
-          (cd "$anykernel_dir" && zip -rq9 "$GITHUB_WORKSPACE/a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip" . -x '.git/*' 'README.md' '*placeholder')
-          unzip -tq "$GITHUB_WORKSPACE/a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip"
+          (cd "$anykernel_dir" && zip -rq9 "$GITHUB_WORKSPACE/a10s-bakasu-image.zip" . -x '.git/*' 'README.md' '*placeholder')
+          unzip -tq "$GITHUB_WORKSPACE/a10s-bakasu-image.zip"
 
       - name: Upload kernel image and installer
         uses: actions/upload-artifact@v4
         with:
-          name: a10s-resukisu-4.2.0-rc3
+          name: a10s-bakasu-image
           if-no-files-found: error
           path: |
             arch/arm64/boot/Image
             arch/arm64/boot/dts/**/*.dtb
-            a10s-NguyennKhanhHau-ReSukiSu-4.2.0-rc3.zip
+            a10s-bakasu-image.zip
