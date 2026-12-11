@@ -3245,7 +3245,7 @@ mtk_cfg80211_testmode_get_link_detection(IN struct wiphy
 	uint32_t u4BufLen;
 	uint8_t u1buf = 0;
 	uint32_t i = 0;
-	uint32_t arBugReport[sizeof(struct _EVENT_BUG_REPORT_T)];
+	uint32_t arBugReport[sizeof(struct _EVENT_BUG_REPORT_T) / sizeof(uint32_t)];
 	struct PARAM_802_11_STATISTICS_STRUCT rStatistics;
 	struct _EVENT_BUG_REPORT_T *prBugReport;
 	struct sk_buff *skb;
@@ -3273,7 +3273,7 @@ mtk_cfg80211_testmode_get_link_detection(IN struct wiphy
 
 	kalMemZero(&rStatistics, sizeof(rStatistics));
 	kalMemZero(prBugReport, sizeof(struct _EVENT_BUG_REPORT_T));
-	kalMemZero(arBugReport, sizeof(struct _EVENT_BUG_REPORT_T));
+	kalMemZero(arBugReport, sizeof(arBugReport));
 
 	rStatus = kalIoctl(prGlueInfo,
 			   wlanoidQueryStatistics,
