@@ -35,15 +35,6 @@ typedef enum {
 	CABLE_TYPE_UNKNOWN,
 } cable_type_attached_dev_t;
 
-static const char *cable_type_names[] = {
-	"NONE",
-	"USB SDP",
-	"USB CDP",
-	"OTG",
-	"TA",
-	"NON-STANDARD Charger",
-	"UNKNOWN",
-};
 
 /* CABLE_TYPE notifier call chain command */
 typedef enum {
