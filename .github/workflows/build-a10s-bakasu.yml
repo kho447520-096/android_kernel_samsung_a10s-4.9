@@ -1,0 +1,72 @@
+name: Build A10s Kernel with BakaSU
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-4.9-q
+    paths:
+      - "arch/arm64/configs/a10s_defconfig"
+      - "drivers/**"
+      - "fs/exec.c"
+      - "fs/open.c"
+      - "fs/stat.c"
+      - "kernel/reboot.c"
+      - ".github/workflows/build-a10s-bakasu.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout kernel source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            gcc-aarch64-linux-gnu \
+            bc \
+            bison \
+            flex \
+            libssl-dev
+
+      - name: Clone BakaSU and apply manual hooks
+        run: |
+          rm -rf KernelSU
+          git clone --depth 1 https://github.com/Baka-SU/BakaSU.git KernelSU
+
+          rm -f drivers/kernelsu
+          ln -s ../KernelSU/kernel drivers/kernelsu
+
+          curl -fL \
+            https://raw.githubusercontent.com/ReSukiSU/ReSukiSU_Patches/main/scope-minimized/kernel-4.9.patch \
+            -o /tmp/resukisu-4.9.patch
+          git apply --check /tmp/resukisu-4.9.patch
+          git apply /tmp/resukisu-4.9.patch
+
+      - name: Configure and build
+        env:
+          ARCH: arm64
+          CROSS_COMPILE: aarch64-linux-gnu-
+        run: |
+          make ARCH="$ARCH" a10s_defconfig
+          scripts/config --disable CC_STACKPROTECTOR_STRONG
+          scripts/config --enable CC_STACKPROTECTOR
+          make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
+            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash olddefconfig
+          make ARCH="$ARCH" CC="${CROSS_COMPILE}gcc" HOSTCC=gcc \
+            CROSS_COMPILE="$CROSS_COMPILE" SHELL=/bin/bash -j"$(nproc)" Image
+
+      - name: Upload kernel image
+        uses: actions/upload-artifact@v4
+        with:
+          name: a10s-bakasu-image
+          if-no-files-found: error
+          path: |
+            arch/arm64/boot/Image
+            arch/arm64/boot/dts/**/*.dtb

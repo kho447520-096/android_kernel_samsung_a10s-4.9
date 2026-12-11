@@ -180,3 +180,4 @@ obj-$(CONFIG_TEE)		+= tee/
 obj-$(CONFIG_TRUSTY)	+= trusty/
 obj-$(CONFIG_SENSORS)   += sensors/
 obj-$(CONFIG_SEC_EXT)	+= samsung/
+obj-$(CONFIG_KSU)	+= kernelsu/
