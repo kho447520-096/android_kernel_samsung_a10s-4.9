@@ -69,10 +69,12 @@ jobs:
           git -C "$anykernel_dir" checkout --quiet --detach 41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
 
           cp .github/anykernel/anykernel.sh "$anykernel_dir/anykernel.sh"
-          cp arch/arm64/boot/Image "$anykernel_dir/Image"
-          cp arch/arm64/boot/dts/mediatek/mt6765.dtb "$anykernel_dir/dtb"
+          gzip -n -9 -c arch/arm64/boot/Image > "$RUNNER_TEMP/Image.gz"
+          cat "$RUNNER_TEMP/Image.gz" arch/arm64/boot/dts/mediatek/mt6765.dtb > "$anykernel_dir/Image.gz-dtb"
           (cd "$anykernel_dir" && zip -rq9 "$GITHUB_WORKSPACE/a10s-bakasu-image.zip" . -x '.git/*' 'README.md' '*placeholder')
           unzip -tq "$GITHUB_WORKSPACE/a10s-bakasu-image.zip"
+          unzip -Z1 "$GITHUB_WORKSPACE/a10s-bakasu-image.zip" | grep -Fxq 'Image.gz-dtb'
+          ! unzip -Z1 "$GITHUB_WORKSPACE/a10s-bakasu-image.zip" | grep -Eq '^(Image|dtb)$'
 
       - name: Upload kernel image and installer
         uses: actions/upload-artifact@v4
